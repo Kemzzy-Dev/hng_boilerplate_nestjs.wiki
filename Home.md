@@ -42,8 +42,8 @@ The workflow is triggered on every push to the repository and on pull requests.
 
 The project follows a Gitflow-like branching strategy:
 
-- **main**: Represents the production-ready codebase. Deployed to `domain-name.com`.
-- **dev**: The main development branch. Merged into main for releases. Deployed to `dev.domain-name.com`.
+- **main**: Represents the production-ready codebase.
+- **dev**: The main development branch. Merged into main for releases.
 - **Feature branches**: Created from and merged back into the `dev` branch.
 
 ## Messaging Queue Integration
