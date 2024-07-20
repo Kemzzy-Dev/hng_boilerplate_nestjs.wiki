@@ -1,36 +1,42 @@
 ## NestJS Boilerplate Project Documentation
 
-Welcome to the documentation for the NestJS Boilerplate Project. This documentation provides a comprehensive overview of the project's setup, including its CI/CD pipeline, messaging queue integration, database configuration, and deployment process.
+Welcome to the comprehensive documentation for our NestJS boilerplate project. This guide will walk you through the setup and integration of advanced CI/CD pipelines, messaging queues, and deployment processes using GitHub Actions. Our goal is to automate build, test, and deployment tasks, improve service communication via messaging queues, and ensure reliable deployments.
 
 **Table of Contents**
 
-- [Project Overview](#project-overview)
-- [CI/CD Pipeline](#cicd-pipeline)
-  - [GitHub Actions Workflow](#github-actions-workflow)
+- [Introduction](#introduction)
+- [CI/CD Setup](#cicd-setup)
+  - [Choosing CI/CD Tool](#choosing-cicd-tool)
+  - [Pipeline Setup](#pipeline-setup)
   - [Branching Strategy](#branching-strategy)
+- [Database Setup](#database-setup)
+  - [Configuration](#configuration)
 - [Messaging Queue Integration](#messaging-queue-integration)
   - [RabbitMQ Setup](#rabbitmq-setup)
   - [Integration with NestJS](#integration-with-nestjs)
-- [Database Setup](#database-setup)
 - [Deployment](#deployment)
   - [Server Setup](#server-setup)
   - [Deployment Process](#deployment-process)
   - [Domain Name Configuration](#domain-name-configuration)
-- [Project Structure](#project-structure)
+- [Documentation](#documentation)
 - [Getting Started](#getting-started)
-- [Troubleshooting](#troubleshooting)
 
-## Project Overview
 
-This project aims to provide a robust and scalable boilerplate for building NestJS applications. It incorporates industry best practices for CI/CD, messaging queues, and database management. The project leverages GitHub Actions for automated build, test, and deployment processes, RabbitMQ for efficient message handling, and Docker for containerized database management. 
+## Introduction
 
-## CI/CD Pipeline
+This project aims to streamline the management, deployment, and communication of boilerplate projects. Using GitHub Actions for CI/CD, RabbitMQ for messaging queues, and Docker for database management, we ensure a robust and efficient development environment.
+
+## CI/CD Setup
 
 The CI/CD pipeline automates the build, test, and deployment processes of the application, ensuring code quality and efficient delivery. 
 
-### GitHub Actions Workflow
+### Choosing CI/CD Tool
+For this project, we selected GitHub Actions due to its seamless integration with our GitHub repository and powerful automation capabilities.
 
-We utilize GitHub Actions to define the CI/CD pipeline. The workflow consists of the following jobs:
+### Pipeline Setup
+We have configured the CI/CD pipelines to automate the build, test, and deployment processes for the NestJS boilerplate project. The pipeline runs on each pull request and push to the `dev`, `staging`, and `main` branches.
+
+CI/CD Workflow
 
 - **Build**: This job checks out the codebase, installs dependencies, and builds the application. 
 - **Test**: Executes unit and integration tests to ensure code quality and functionality. 
@@ -46,6 +52,13 @@ The project follows a Gitflow-like branching strategy:
 - **dev**: The main development branch. Merged into main for releases.
 - **staging**: The main staging branch.
 
+## Database Setup
+
+Two separate PostgreSQL databases are set up using Docker containers: one for the development environment and one for production. This approach ensures data isolation and allows for independent database configurations.
+
+### Configuration
+The databases are configured in the `docker-compose.yml` file and connected to the application through environment variables.
+
 ## Messaging Queue Integration
 
 We utilize RabbitMQ as the message broker for this project. 
@@ -58,11 +71,9 @@ RabbitMQ is installed and runs on the remote server.
 
 The NestJS application is configured to connect to the RabbitMQ server. We use the @nestjs/microservices package to implement message producers and consumers within the application. 
 
-## Database Setup
-
-Two separate PostgreSQL databases are set up using Docker containers: one for the development environment and one for production. This approach ensures data isolation and allows for independent database configurations.
-
 ## Deployment
+
+The deployment process is automated through the CI/CD pipeline, aiming for 99% uptime. Projects are accessible via their respective domain names, and DNS settings are configured accordingly.
 
 ### Server Setup
 
@@ -75,12 +86,8 @@ The application is deployed to a remote server. Ensure the server meets the foll
 ### Deployment Process
 
 1. The CI/CD pipeline builds and tests the application.
-2. Upon successful testing, the pipeline builds a Docker image of the application. 
-3. The built Docker image is pushed to a Docker registry (e.g., Docker Hub).
-4. The deployment job connects to the server and pulls the latest Docker image.
-5. Existing containers are stopped and removed if necessary.
-6. New containers are started with the latest image.
-7. Nginx is reloaded to recognize the new containers.
+...
+
 
 ### Domain Name Configuration
 
@@ -89,35 +96,27 @@ The application is deployed to a remote server. Ensure the server meets the foll
 [Dev](deployment.api-nestjs.boilerplate.hng.tech) to point to the server's IP address. 
 - Set up Nginx to act as a reverse proxy, directing traffic to the appropriate application based on the domain name.
 
-## Project Structure
-_To be replaced with the final structure_
 
-```
-nestjs-boilerplate/
-  - src/
-    - app.module.ts
-    - ...
-  - test/
-    - ...
-  - .github/workflows/
-    - ci-cd.yml
-  - docker-compose.yml
-  - Dockerfile
-  - ... 
-```
+## Documentation
+All processes are documented comprehensively in this GitHub Wiki. Each section covers detailed steps, configurations, and commands used in the setup and deployment of the application.
+
+### CI/CD Pipelines
+Automated processes for build, test, and deployment are detailed, including YAML configurations and environment setups.
+
+### Messaging Queue Integration
+Documentation covers the installation, configuration, and integration of RabbitMQ into the NestJS project.
+
+### Database Setup
+Step-by-step guides on setting up and configuring Postgres databases in Docker containers for development and production.
+
 
 ## Getting Started
 
 1. Clone the repository.
 2. Install dependencies: `npm install`
 3. Configure environment variables (database connection details, RabbitMQ credentials, etc.).
-4. Start the application: `npm run start:dev`
+4. Start the application: `npm run start:dev`, `npm run start:staging`, `npm run start:prod`
 
-## Troubleshooting
 
-- **NGINX 502 errors**: 
-    - Verify that the application is running correctly. 
-    - Check the Nginx configuration to ensure it's properly configured to proxy traffic to the correct port.
-    - Inspect logs for any errors related to the application or Nginx.
 
 This documentation provides a basic structure and information based on your provided context. You should populate it with more specific details, code snippets, configurations, commands, and troubleshooting tips relevant to your project. 
