@@ -100,13 +100,16 @@ The application is deployed to a remote server. Ensure the server meets the foll
 ## Documentation
 All processes are documented comprehensively in this GitHub Wiki. Each section covers detailed steps, configurations, and commands used in the setup and deployment of the application.
 
-### [CI/CD Pipelines](https://github.com/Mobey-eth/nestJs_repo_mockup/wiki/CICD-Pipeline#cicd-pipeline)
+### [CI/CD Pipelines](#cicd-pipeline)
 Automated processes for build, test, and deployment are detailed, including YAML configurations and environment setups.
 
-### Messaging Queue Integration
+### [Messaging Queue Integration](#rabbitmq-installation-and-setup)
 Documentation covers the installation, configuration, and integration of RabbitMQ into the NestJS project.
 
-### Database Setup
+### [NGINX Configuration ](#nginx-configuration-for-nestjs-applications)
+This outlines the NGINX configuration used for routing traffic to our NestJS applications deployed on different ports and subdomains.
+
+### [Database Setup](#database-setup-postgresql-with-docker-compose)
 Step-by-step guides on setting up and configuring Postgres databases in Docker containers for development and production.
 
 
