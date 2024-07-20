@@ -44,7 +44,7 @@ The project follows a Gitflow-like branching strategy:
 
 - **main**: Represents the production-ready codebase.
 - **dev**: The main development branch. Merged into main for releases.
-- **Feature branches**: Created from and merged back into the `dev` branch.
+- **staging**: The main staging branch and merged back into the `dev` branch.
 
 ## Messaging Queue Integration
 
@@ -52,7 +52,7 @@ We utilize RabbitMQ as the message broker for this project.
 
 ### RabbitMQ Setup
 
-RabbitMQ is installed on the remote server and runs within a Docker container for easy management and isolation. 
+RabbitMQ is installed and runs on the remote server.
 
 ### Integration with NestJS
 
