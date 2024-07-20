@@ -84,8 +84,10 @@ The application is deployed to a remote server. Ensure the server meets the foll
 
 ### Domain Name Configuration
 
-- Configure DNS records for `domain-name.com` and `dev.domain-name.com` to point to the server's IP address. 
-- Set up Nginx to act as a reverse proxy, directing traffic to the appropriate application containers based on the domain name.
+- We configured DNS records for [Main](api-nestjs.boilerplate.hng.tech),
+[Staging](staging.api-nestjs.boilerplate.hng.tech),
+[Dev](deployment.api-nestjs.boilerplate.hng.tech) to point to the server's IP address. 
+- Set up Nginx to act as a reverse proxy, directing traffic to the appropriate application based on the domain name.
 
 ## Project Structure
 _To be replaced with the final structure_
@@ -114,8 +116,8 @@ nestjs-boilerplate/
 ## Troubleshooting
 
 - **NGINX 502 errors**: 
-    - Verify that the application is running correctly within its Docker container. 
+    - Verify that the application is running correctly. 
     - Check the Nginx configuration to ensure it's properly configured to proxy traffic to the correct port.
-    - Inspect Docker logs for any errors related to the application or Nginx.
+    - Inspect logs for any errors related to the application or Nginx.
 
 This documentation provides a basic structure and information based on your provided context. You should populate it with more specific details, code snippets, configurations, commands, and troubleshooting tips relevant to your project. 
