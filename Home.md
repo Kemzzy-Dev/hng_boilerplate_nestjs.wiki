@@ -88,6 +88,7 @@ The application is deployed to a remote server. Ensure the server meets the foll
 - Set up Nginx to act as a reverse proxy, directing traffic to the appropriate application containers based on the domain name.
 
 ## Project Structure
+_To be replaced with the final structure_
 
 ```
 nestjs-boilerplate/
