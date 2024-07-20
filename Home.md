@@ -44,7 +44,7 @@ The project follows a Gitflow-like branching strategy:
 
 - **main**: Represents the production-ready codebase.
 - **dev**: The main development branch. Merged into main for releases.
-- **staging**: The main staging branch and merged back into the `dev` branch.
+- **staging**: The main staging branch.
 
 ## Messaging Queue Integration
 
