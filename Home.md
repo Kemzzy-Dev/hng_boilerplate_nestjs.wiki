@@ -106,10 +106,10 @@ Automated processes for build, test, and deployment are detailed, including YAML
 ### [Messaging Queue Integration](rabbitmq-installation-and-setup)
 Documentation covers the installation, configuration, and integration of RabbitMQ into the NestJS project.
 
-### [NGINX Configuration ](nginx-configuration-for-nestjs-applications)
+### [NGINX Configuration ](nginx-configuration)
 This outlines the NGINX configuration used for routing traffic to our NestJS applications deployed on different ports and subdomains.
 
-### [Database Setup](database-setup-postgresql-with-docker-compose)
+### [Database Setup](database-setup)
 Step-by-step guides on setting up and configuring Postgres databases in Docker containers for development and production.
 
 
