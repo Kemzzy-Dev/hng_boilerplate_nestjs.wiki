@@ -85,8 +85,39 @@ The application is deployed to a remote server. Ensure the server meets the foll
 
 ### Deployment Process
 
-1. The CI/CD pipeline builds and tests the application.
-...
+The CI/CD pipeline builds and tests the application to ensure code quality and functionality. The deployment process involves several steps to set up and configure the environment, including database setup, RabbitMQ installation, NGINX proxy configuration, and using PM2 as the process manager to reload the NestJS application.
+
+#### Steps for Deployment
+
+1. **CI/CD Pipeline Execution**
+   - The pipeline is triggered by a push or pull request to the repository.
+   - The pipeline checks out the code, installs dependencies, runs tests, and builds the project.
+   - Upon successful build and test, the pipeline deploys the application to the target environment (development, staging, or production).
+
+2. **Database Setup**
+   - Two separate PostgreSQL databases are configured using Docker containers: one for development and one for production.
+   - Docker Compose is used to manage the database containers, ensuring they are isolated and correctly configured.
+   - Environment variables are set to connect the NestJS application to the appropriate database.
+
+3. **RabbitMQ Installation**
+   - RabbitMQ is installed on the remote server to handle messaging queues for the application.
+   - The RabbitMQ service is configured to start on boot and is integrated into the NestJS application using environment variables.
+
+4. **NGINX Proxy Configuration**
+   - NGINX is used as a reverse proxy to route incoming requests to the NestJS application.
+   - The NGINX configuration file is set up to forward requests to the appropriate port where the NestJS application is running.
+   - SSL certificates are configured in NGINX for secure communication if necessary.
+   - The NGINX service is restarted to apply the new configuration.
+
+5. **Using PM2 as the Process Manager**
+   - PM2 is used to manage the NestJS application processes.
+   - The application is started using PM2, which ensures it runs in the background and restarts automatically on failure.
+   - The deployment script reloads the application using PM2 to apply any new changes.
+
+6. **Deployment Script Execution**
+   - A deployment script (`deployment.sh`, `main-deployment.sh`, `staging-deployment.sh`) is used to automate the deployment tasks.
+   - The script includes steps to pull the latest code, install dependencies, build the project, and reload the application using PM2.
+   - Environment variables are sourced to ensure all configurations are correctly applied.
 
 
 ### Domain Name Configuration
@@ -121,5 +152,3 @@ Step-by-step guides on setting up and configuring Postgres databases in Docker c
 4. Start the application: `npm run start:dev`, `npm run start:staging`, `npm run start:prod`
 
 
-
-This documentation provides a basic structure and information based on your provided context. You should populate it with more specific details, code snippets, configurations, commands, and troubleshooting tips relevant to your project. 
