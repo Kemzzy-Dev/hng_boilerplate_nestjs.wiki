@@ -91,9 +91,9 @@ The application is deployed to a remote server. Ensure the server meets the foll
 
 ### Domain Name Configuration
 
-- We configured DNS records for [Main](api-nestjs.boilerplate.hng.tech),
-[Staging](staging.api-nestjs.boilerplate.hng.tech),
-[Dev](deployment.api-nestjs.boilerplate.hng.tech) to point to the server's IP address. 
+- We configured DNS records for [Main](https://api-nestjs.boilerplate.hng.tech),
+[Staging](https://staging.api-nestjs.boilerplate.hng.tech),
+[Dev](https://deployment.api-nestjs.boilerplate.hng.tech) to point to the server's IP address. 
 - Set up Nginx to act as a reverse proxy, directing traffic to the appropriate application based on the domain name.
 
 
